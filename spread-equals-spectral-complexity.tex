@@ -1,0 +1,508 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amssymb,mathtools,graphicx,longtable,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[nameinlink,capitalise,noabbrev]{cleveref}
+\pdflinkmargin=0pt
+\pagestyle{plain}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\makeatletter
+\def\section{\@startsection{section}{1}\z@{.7\linespacing\@plus\linespacing}{.5\linespacing}{\normalfont\large\bfseries\centering}}
+\makeatother
+
+\newcommand{\nt}[1]{\phantomsection\label{nt:#1}}
+\newcommand{\nhat}{\hat n}
+\newcommand{\He}{\mathrm{He}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1\mid #2\rangle}
+
+\title{When spread complexity equals spectral complexity}
+\author{Yitzchak Shmalo}
+\thanks{\textit{Email address:} \texttt{yspennstate@gmail.com}}
+\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\date{December 2026}
+\subjclass[2020]{81Q50, 33C45, 81Q10}
+\keywords{Krylov complexity, spread complexity, spectral complexity, Lanczos coefficients, zeros of Hermite polynomials, zeros of Laguerre polynomials, dual orthogonal polynomials}
+
+\begin{document}
+
+\begin{abstract}
+Spread complexity $K(t)$ is the mean position of an evolving state on its Krylov chain, and spectral complexity $S(t)$ is a double time integral of the spectral form factor. We ask when $K=cS$ holds exactly for a Hamiltonian with $N$ simple eigenvalues. For the uniform state, $K(t)=cS(\kappa t)$ on a time interval if and only if $\kappa=1$ and the spectrum is an affine image of the zeros of the $N$th Hermite polynomial. The second derivative at $t=0$ and the long-time average already decide this. They also bound the distance to the Hermite spectrum, and near equality the best constant in this bound is $1/9$. If $N\ge3$ and the energy gaps are distinct, the only solutions come from zeros of Laguerre polynomials, so thermal states never qualify. For the Hermite spectrum we find the limit of $K(\tau N)/N$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+Susskind and Stanford proposed that the growth of the interior of a black hole is measured by the computational complexity of the dual quantum state \cite{Susskind,StanfordSusskind}. Among the quantities which have been studied as boundary definitions of such a complexity are the spread complexity of Balasubramanian, Caputa, Magan and Wu \cite{BCMW}, which is the mean position of the state on the chain produced by the Lanczos algorithm, and the spectral complexity of Iliesiu, Mezei and S\'arosi \cite{IMS}, which depends on the energies and the weights of the state on the energy levels. The two have been compared numerically in spin chains \cite{CHJJKN}.
+
+A direct relation was proposed by Erdmenger, Jian and Xian \cite{EJX}. For the maximally entangled state and a random Hamiltonian of size $L$ from the Hermite $\beta$-ensemble, the tridiagonal model of Dumitriu and Edelman \cite{DE} suggests the Lanczos coefficients $a_n\approx0$, $b_n^2\approx 1-n/L$. With these values the Ehrenfest equation expresses $K''(t)$ through the spectral form factor, and $K$ becomes the spectral complexity \cite[\S3.2]{EJX}. The replacement of the coefficients by these values is an approximation, and the two quantities separate at late times \cite{EJX}. A relation between Krylov and spectral complexity in a continuum limit was proposed in \cite{AlB}. The question studied here is for which Hamiltonians and states the two quantities are equal exactly.
+
+The coefficients $b_n^2=1-n/N$ do occur exactly. For a Hamiltonian with $N$ levels they are those of the uniform state when the energies are the zeros of a rescaled Hermite polynomial, and similar closed formulas hold at the zeros of Laguerre polynomials. Both facts belong to the theory of dual orthogonal polynomials of de Boor and Saff \cite{dBS}, developed by Vinet and Zhedanov \cite{VZ} and by Andraus, Hermann and Voit \cite{AHV}. Dual weights of this simple form occur only for the classical families \cite{VZ}; see \cite[Remark 4.7]{AHV}. Combined with the computation of \cite{EJX} they give two families with $K=cS$ for all times (\cref{thm:families}). We prove that, under natural hypotheses, these families are the only ones (\cref{thm:uniform,thm:general}). For the uniform state the proof rests on a classical fact, namely that the zeros of the Hermite polynomial are the equilibrium positions of a logarithmic gas, or of the Calogero system, in a quadratic potential \cite{Perelomov,AKD}. In the same language the identity gives a stability estimate (\cref{thm:stability}). For the Hermite spectrum the long-time behaviour of $K$, which at times of order $N$ is not covered by the semiclassical approximation, has an explicit limit (\cref{thm:curve}).
+
+The Hermite and Laguerre spectra have locally regular spacing, so they are not models of quantum chaos. The statements below concern exact equality for a single finite Hamiltonian.
+
+\section{Setting and results}\label{sec:results}
+
+Let $N\ge2$\nt{N} and let $H$\nt{H} be a Hermitian operator on $\mathbb C^N$ with simple eigenvalues $E_1<\dots<E_N$\nt{E} and orthonormal eigenvectors $\ket{E_p}$. Let $\psi$\nt{psi} be a unit vector with weights $w_p=\lvert\ip{E_p}{\psi}\rvert^2>0$\nt{w}, $p=1,\dots,N$. We fix the phases of the eigenvectors so that $\ip{E_p}{\psi}=\sqrt{w_p}$. The \emph{uniform state} is the one with $w_p=1/N$ for all $p$.
+
+The Krylov basis\nt{kry} $\ket0=\psi,\ket1,\dots,\ket{N-1}$ comes from orthonormalising the vectors $H^n\psi$, $n<N$.
+In it $H$ is a Jacobi matrix $T$\nt{T},
+\[
+H\ket n=b_{n+1}\ket{n+1}+a_n\ket n+b_n\ket{n-1},\qquad b_n>0\quad(1\le n\le N-1),
+\]
+with $b_0=b_N=0$; the numbers $a_n,b_n$\nt{ab} are the Lanczos coefficients. Let $\nhat$\nt{nhat} be the operator $\nhat\ket n=n\ket n$, put $\varphi_n(t)=\bra n e^{-itH}\ket\psi$\nt{phi}, and define the spread complexity
+\nt{K}\[
+K(t)=\sum_{n=0}^{N-1}n\,\lvert\varphi_n(t)\rvert^2 .
+\]
+The spectral complexity of the state is
+\nt{S}\begin{equation}\label{eq:S}
+S_w(t)=\sum_{p\ne q}w_pw_q\Bigl(\frac{\sin\bigl(t(E_p-E_q)/2\bigr)}{(E_p-E_q)/2}\Bigr)^{2}.
+\end{equation}
+We write $S$ for $S_w$ when the state is uniform. With $w_p$ proportional to $e^{-\beta E_p}$\nt{beta}, the sum \eqref{eq:S} is, up to a constant factor, the spectral complexity of \cite[(3.11)]{EJX}; compare \cite[(7.1)]{IMS}.
+
+Let $\He_N$\nt{He} be the monic Hermite polynomial orthogonal for the weight $e^{-y^2/2}$, let $\lambda_1<\dots<\lambda_N$\nt{lambda} be the zeros of $\He_N(\sqrt N\,x)$, and for $\gamma>-1$ let $x_1<\dots<x_N$\nt{x} be the zeros of the Laguerre polynomial $L_N^{(\gamma)}$\nt{L}.
+
+\begin{theorem}\label{thm:families}
+The following two statements hold.
+\begin{enumerate}
+\item[(a)] If $E_p=\lambda_p$ and the state is uniform, then $a_n=0$, $b_n^2=1-n/N$ and $K(t)=S(t)$ for all $t$.
+\item[(b)] If $E_p=x_p$ and $w_p=x_p/\sum_qx_q$, then $\sum_qx_q=N(N+\gamma)$, $a_n=2(N-1-n)+\gamma+1$, $b_n^2=(N-n)(N-n+\gamma)$ and $K(t)=N(N+\gamma)\,S_w(t)$ for all $t$.
+\end{enumerate}
+\end{theorem}
+
+Replacing $H$ by $\mu+sH$\nt{mu}, $s\ne0$, replaces $K(t)$ by $K(st)$ and $S_w(t)$ by $s^{-2}S_w(st)$. Hence in both cases any affine image of the spectrum satisfies $K=cS_w$\nt{c} with the constant multiplied by $s^2$; in particular $K=cS$ for the uniform state when $E_p=\mu+\sqrt c\,\lambda_p$.
+
+For example, when $N=3$ the zeros $\lambda_p$ are $-1,0,1$ and, for the uniform state,
+\[
+K(t)=\tfrac23\sin^2t+\tfrac49(1-\cos t)^2=\tfrac19\bigl(16\sin^2(t/2)+2\sin^2t\bigr)=S(t).
+\]
+
+For the next statement let $\overline K$\nt{bar} and $\overline S$ denote the long-time averages $\lim_{\tau\to\infty}\tau^{-1}\int_0^\tau$ of $K$ and $S$.
+
+\begin{theorem}\label{thm:uniform}
+Let the state be uniform and let $c,\kappa>0$\nt{kappa}. The following are equivalent.
+\begin{enumerate}
+\item[(a)] $K(t)=c\,S(\kappa t)$ for all $t$ in some nonempty open interval.
+\item[(b)] $\kappa=1$ and $E_p=\mu+\sqrt c\,\lambda_p$ for a real number $\mu$ and all $p$.
+\end{enumerate}
+They are also equivalent, with $\kappa=1$, to the two equations $K''(0)=cS''(0)$ and $\overline K=c\,\overline S$.
+\end{theorem}
+
+For states which are not uniform we assume that the gaps are distinct:
+\begin{equation}\label{eq:gaps}
+\text{the numbers $\lvert E_p-E_q\rvert$, $p<q$, are pairwise different.}
+\end{equation}
+
+\begin{theorem}\label{thm:general}
+Let $N\ge3$, assume \eqref{eq:gaps}, and let $c,\kappa>0$. If $K(t)=c\,S_w(\kappa t)$ on a nonempty open interval, then $\kappa=1$ and there are $\gamma>-1$, $\mu\in\mathbb R$ and $s\ne0$ such that $\{E_p\}=\{\mu+sx_p\}$, the weight of the level $\mu+sx_p$ is $x_p/(N(N+\gamma))$, and $c=N(N+\gamma)s^2$.
+\end{theorem}
+
+For $N\ge3$ a spectrum symmetric about a point has two equal gaps, so \eqref{eq:gaps} excludes the Hermite spectrum. By \cref{thm:families} the converse holds. In \cref{thm:general} the weights are an affine function of the energy, which a Boltzmann weight is not.
+
+\begin{corollary}\label{cor:thermal}
+Let $N\ge3$, assume \eqref{eq:gaps}, and let $w_p=e^{-\beta E_p}/\sum_qe^{-\beta E_q}$ with $\beta\ne0$. Then there are no $c,\kappa>0$ for which $K(t)=cS_w(\kappa t)$ on a nonempty open interval.
+\end{corollary}
+
+\begin{proof}
+By \cref{thm:general} there would be real $g,h$ with $w_p=gE_p+h$ for all $p$. A strictly convex function of $E$ agrees with an affine function at most twice.
+\end{proof}
+
+\begin{proposition}\label{prop:three}
+Let $N=3$ and $(E_1,E_2,E_3)=(-1,0,1)$. For $2/3\le\varsigma<1$\nt{vs} let $m$\nt{m} satisfy $m^2=2\varsigma(3\varsigma-2)/(3\varsigma-1)$ and put
+\[
+w_1=\frac{\varsigma-m}{2},\qquad w_2=1-\varsigma,\qquad w_3=\frac{\varsigma+m}{2}.
+\]
+Then $K(t)=\frac{2}{3\varsigma}S_w(t)$ for all $t$. For $\varsigma>2/3$ the weights are not an affine function of the energy.
+\end{proposition}
+
+Hence \eqref{eq:gaps} cannot be removed from \cref{thm:general}. The case $\varsigma=2/3$ is the Hermite spectrum with the uniform state.
+
+To state the stability estimate, let the state be uniform, put $e_p=E_p-\frac1N\sum_qE_q$\nt{e}, and define
+\nt{R}\begin{equation}\label{eq:R}
+R=\frac{\overline K/\overline S}{K''(0)/S''(0)} .
+\end{equation}
+Let $E^*_p$\nt{Estar} be the affine image $\frac1N\sum_qE_q+\sigma\lambda_p$, $\sigma>0$, of the Hermite spectrum with the same mean and variance, so that $\sigma^2$\nt{sigma} $=\sum_qe_q^2/(N-1)$, and let
+\nt{delta}\[
+\delta=\frac{\sum_p(E_p-E^*_p)^2}{\sum_pe_p^2}.
+\]
+
+\begin{theorem}\label{thm:stability}
+For every simple spectrum and the uniform state, $0<R\le1$, with $R=1$ if and only if $E_p=E^*_p$ for all $p$, and
+\begin{equation}\label{eq:stab}
+\delta\le\frac{1-R}{R}.
+\end{equation}
+For $N\ge3$ one has in addition $\limsup \delta R/(1-R)=1/9$, the limit superior being taken over spectra with $R<1$ and $R\to1$.
+\end{theorem}
+
+Finally let $\rho(E)=\sqrt{4-E^2}/(2\pi)$\nt{rho} on $[-2,2]$, let $T_E=2\pi\rho(E)$\nt{TE}, and for $T>0$ let $s_T(\tau)=r(T-r)$\nt{sT}, where $r\in[0,T)$ is the remainder of $\tau$ modulo $T$; put $s_0=0$. Define
+\nt{f}\begin{equation}\label{eq:f}
+f(\tau)=\int_{-2}^2\rho(E)\,s_{T_E}(\tau)\,dE .
+\end{equation}
+
+\begin{theorem}\label{thm:curve}
+Let $K=K_N$ be the spread complexity for the spectrum $\lambda_1,\dots,\lambda_N$ and the uniform state.
+\begin{enumerate}
+\item[(a)] $K_N(\tau N)/N\to f(\tau)$ as $N\to\infty$, uniformly for $\tau$\nt{tau} in compact subsets of $[0,\infty)$.
+\item[(b)] As $\tau\to0$, $f(\tau)=\frac{16}{3\pi}\tau-\tau^2+O(\tau^5)$.
+\item[(c)] As $\tau\to\infty$,
+\[
+f(\tau)=\frac12-\frac{8\sqrt2}{\pi^3\sqrt\tau}\sum_{m=1}^\infty\frac{\cos(\pi m\tau+\pi/4)}{m^{5/2}}+O(\tau^{-3/2}).
+\]
+\item[(d)] If $t\to\infty$ and $t/N\to0$, then $K_N(t)/t\to 16/(3\pi)$.
+\end{enumerate}
+\end{theorem}
+
+\section{The two exact families}\label{sec:families}
+
+Both identities of \cref{thm:families} follow from one commutator equation for the Jacobi matrix, which we now derive and solve. Differentiating $e^{-itH}\psi$ twice and using \eqref{eq:S} gives
+\begin{equation}\label{eq:second}
+K''(t)=-\bra{\psi(t)}M\ket{\psi(t)},\qquad S_w''(t)=2\Bigl(\lvert\varphi_0(t)\rvert^2-\sum_pw_p^2\Bigr),
+\end{equation}
+where $\psi(t)=e^{-itH}\psi$ and $M=[H,[H,\nhat]]$\nt{M}; moreover $K(0)=K'(0)=S_w(0)=S_w'(0)=0$.
+
+\begin{lemma}\label{lem:M}
+In the Krylov basis $M$ is a symmetric tridiagonal matrix with
+\[
+M_{nn}=2(b_n^2-b_{n+1}^2),\qquad M_{n,n+1}=b_{n+1}(a_n-a_{n+1}).
+\]
+\end{lemma}
+
+\begin{proof}
+We have $M_{ml}=\sum_kH_{mk}H_{kl}(m+l-2k)$. The terms with $\lvert m-l\rvert=2$ have only $k=(m+l)/2$, where the factor vanishes. The two remaining cases give the formulas.
+\end{proof}
+
+Let $P_0=\ket\psi\bra\psi$\nt{P0} and $W=\sum_pw_p\ket{E_p}\bra{E_p}$\nt{W}.
+
+\begin{proposition}\label{prop:criterion}
+If $M=2c\,(W-P_0)$, then $K=cS_w$.
+\end{proposition}
+
+\begin{proof}
+Since $W$ commutes with $H$, $\bra{\psi(t)}W\ket{\psi(t)}=\bra\psi W\ket\psi=\sum_pw_p^2$, and $\bra{\psi(t)}P_0\ket{\psi(t)}=\lvert\varphi_0(t)\rvert^2$. By \eqref{eq:second}, $K''=cS_w''$, and both functions vanish to second order at $t=0$.
+\end{proof}
+
+The computation of $K''$ for $b_n^2=1-n/N$ is that of \cite[\S3.2]{EJX}. The next statement contains it.
+
+\begin{proposition}\label{prop:solve}
+Let $T$ be an $N\times N$ Jacobi matrix with positive off-diagonal entries, $c>0$, $g,h\in\mathbb R$\nt{gh} and $P_0$ the projection on the first basis vector. The equation $[T,[T,\nhat]]=2c\,(gT+h-P_0)$ holds if and only if one of the following is true:
+\begin{enumerate}
+\item[(i)] $g=0$, $h=1/N$, $a_n$ is independent of $n$, and $b_n^2=c\,(1-n/N)$;
+\item[(ii)] $g\ne0$ and, with $s=cg$ and $\gamma=c/(s^2N)-N$, one has $\gamma>-1$, $h=-g\mu$,
+\[
+a_n=\mu+s\,\bigl(2(N-1-n)+\gamma+1\bigr),\qquad b_n^2=s^2(N-n)(N-n+\gamma)
+\]
+for a real number $\mu$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+By \cref{lem:M} the equation is equivalent to
+\[
+a_n-a_{n+1}=2cg,\qquad b_n^2-b_{n+1}^2=c\,(ga_n+h-\delta_{n0}),
+\]
+where $b_0=b_N=0$. The first relation gives $a_n=a_0-2sn$. Summing the second from $0$ to $n-1$ gives
+\[
+b_n^2=c\,\bigl(1-n(ga_0+h)+gs\,n(n-1)\bigr),
+\]
+and $b_N=0$ forces $ga_0+h=1/N+gs(N-1)$, so that $b_n^2=(N-n)\bigl(c/N-s^2n\bigr)$. If $g=0$ this is (i). If $g\ne0$, then $c/N=s^2(N+\gamma)$ by the definition of $\gamma$, which gives the formula for $b_n^2$; it is positive for $1\le n\le N-1$ exactly when $\gamma>-1$. Setting $\mu=a_0-s(2N+\gamma-1)$ gives the formula for $a_n$, and then $h=-g\mu$ because $gs=1/(N(N+\gamma))$. The converse is immediate from the same relations.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:families}]
+Let $T$ be the matrix in (i) with $c=1$, $a_n=0$, or the matrix in (ii) with $s=1$, $\mu=0$ and $c=N(N+\gamma)$, and let $e_0$\nt{e0} be its first basis vector. The first matrix is the Jacobi matrix of the polynomials $\He_n(\sqrt N x)/\sqrt{n!}$, $n<N$, with the order of the basis reversed, so its eigenvalues are the $\lambda_p$. The second is the reversed Jacobi matrix of the Laguerre recurrence, whose monic form is, with $\ell_n$\nt{elln} the monic Laguerre polynomials,
+\[
+x\ell_n=\ell_{n+1}+(2n+\gamma+1)\ell_n+n(n+\gamma)\ell_{n-1},
+\]
+so its eigenvalues are the $x_p$. In both cases $[T,[T,\nhat]]=2c(gT+h-P_0)$. The diagonal matrix elements of a commutator with $T$ vanish in an eigenbasis of $T$. Taking the element at the eigenvector with eigenvalue $E_p$ therefore gives $w_p=gE_p+h$ for the weights of $e_0$. This is $1/N$ in the first case and $x_p/c$ in the second, and $\sum_pw_p=1$ gives $\sum_px_p=c$. A Jacobi matrix with positive off-diagonal entries is determined by the spectral measure of its first basis vector. Hence $T$ is the matrix of $H$ in the Krylov basis of $\psi$, with $W=gH+h$, and \cref{prop:criterion} applies.
+\end{proof}
+
+The coefficients in (a) and the uniform weights at the Hermite zeros are those of \cite[Lemma 4.3 and (4.14)]{AHV}, and the weights $x_p/(N(N+\gamma))$ at the Laguerre zeros are those of \cite[(4.17)]{AHV}; see also \cite{dBS,VZ}.
+
+\section{Rigidity}\label{sec:rigidity}
+
+Put $\Omega=\{\lvert E_p-E_q\rvert: p\ne q\}$\nt{Omega}. Inserting the eigenbasis,
+\begin{equation}\label{eq:cos}
+K(t)=\sum_{p,q}\sqrt{w_pw_q}\,n_{pq}\cos\bigl(t(E_p-E_q)\bigr),\qquad n_{pq}=\bra{E_p}\nhat\ket{E_q},
+\end{equation}
+where the numbers $n_{pq}$\nt{npq} are real and symmetric because $H$ and $\psi$ are real in the eigenbasis.
+
+\begin{lemma}\label{lem:kappa}
+If $K(t)=cS_w(\kappa t)$ on a nonempty open interval, with $c,\kappa>0$, then $\kappa=1$.
+\end{lemma}
+
+\begin{proof}
+Both sides are finite sums of cosines, so they agree for all $t$. The nonzero frequencies of the left side lie in $\Omega$. The set of nonzero frequencies of the right side is exactly $\kappa\Omega$, since all terms with a given $\lvert E_p-E_q\rvert$ have the same sign. Hence $\kappa\Omega\subset\Omega$. Comparing the largest elements gives $\kappa\le1$, and comparing the smallest gives $\kappa\ge1$.
+\end{proof}
+
+\subsection{The uniform state}\label{sec:uni}
+Expanding at $t=0$,
+\begin{equation}\label{eq:K2}
+K''(0)=2b_1^2=\frac2N\sum_pe_p^2,\qquad S''(0)=\frac{2(N-1)}{N}.
+\end{equation}
+Since the spectrum is simple, the long-time average of $\lvert\varphi_n\rvert^2$ equals $\sum_p\lvert\ip n{E_p}\rvert^2w_p=1/N$. Hence
+\begin{equation}\label{eq:av}
+\overline K=\frac{N-1}{2},\qquad\overline S=\frac4{N^2}\sum_{p<q}\frac1{(E_p-E_q)^2}.
+\end{equation}
+For pairwise different real numbers $y_1,\dots,y_N$ let $F_j(y)=\sum_{k\ne j}(y_j-y_k)^{-1}$\nt{F}. Then
+\begin{equation}\label{eq:F}
+\sum_jy_jF_j=\frac{N(N-1)}2,\qquad\sum_jF_j^2=2\sum_{j<k}\frac1{(y_j-y_k)^2};
+\end{equation}
+the first identity follows by pairing $(j,k)$ with $(k,j)$, and in the second the terms with three different indices cancel. The vector $F$ is the score vector of \cite[Definition 1.1]{GSS}, and $\lvert F\rvert^2$ is their finite free Fisher information up to a constant factor. It follows from \eqref{eq:K2}--\eqref{eq:F}, with $y=e$, that
+\begin{equation}\label{eq:cos2}
+R=\frac{N^2(N-1)^2}{8\,\bigl(\sum_pe_p^2\bigr)\bigl(\sum_{p<q}(E_p-E_q)^{-2}\bigr)}=\frac{(e\cdot F)^2}{\lvert e\rvert^2\,\lvert F\rvert^2}.
+\end{equation}
+Thus $R$ is the squared cosine of the angle between $e$ and $F(e)$.
+
+\begin{lemma}\label{lem:eq}
+$R=1$ if and only if $e_p=\sigma\lambda_p$ for all $p$.
+\end{lemma}
+
+\begin{proof}
+$R=1$ means $F=\alpha e$\nt{alpha}, and $\alpha=N(N-1)/(2\lvert e\rvert^2)>0$ by \eqref{eq:F}. Let $P(y)=\prod_p(y-e_p)$. Then $P''(e_p)=2F_p\,P'(e_p)=2\alpha e_pP'(e_p)$. The polynomial $P''-2\alpha yP'+2\alpha NP$ has degree less than $N$ and vanishes at $N$ points, hence vanishes identically. This is Hermite's equation, so $P(y)$ is a multiple of $\He_N(\sqrt{2\alpha}\,y)$. Its zeros are $\sigma\lambda_p$, because $N/(2\alpha)=\lvert e\rvert^2/(N-1)$. The converse reverses these steps. This is the classical determination of the equilibrium, going back to Stieltjes and Calogero; see \cite[\S1]{Perelomov}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:uniform}]
+If $K(t)=cS(\kappa t)$ on an interval, then $\kappa=1$ by \cref{lem:kappa}, and so $K''(0)=cS''(0)$ and $\overline K=c\overline S$. These two equations give $R=1$ by \eqref{eq:R}, hence $e_p=\sigma\lambda_p$ by \cref{lem:eq}, and then \eqref{eq:K2} gives $\sum_pe_p^2=c(N-1)$, that is, $\sigma^2=c$. This shows that (a) and also the two equations imply (b). The converse statements follow from \cref{thm:families}.
+\end{proof}
+
+\subsection{General states}\label{sec:gen}
+\begin{proof}[Proof of \cref{thm:general}]
+By \cref{lem:kappa}, $\kappa=1$. By \eqref{eq:gaps} different unordered pairs $\{p,q\}$ give different frequencies, so the coefficients of $\cos(t(E_p-E_q))$ in \eqref{eq:cos} and in $cS_w$ agree for each pair $p\ne q$:
+\[
+(E_p-E_q)^2\,n_{pq}=-2c\sqrt{w_pw_q}.
+\]
+The left side is $\bra{E_p}M\ket{E_q}$. Since the diagonal elements of $M$ vanish in the eigenbasis and $\bra{E_p}P_0\ket{E_p}=w_p$, this says $M=2c\,(W-P_0)$. By \cref{lem:M} the operator $W=P_0+M/(2c)$ is tridiagonal in the Krylov basis. It commutes with $H$, so it is a polynomial in $H$ of degree at most $N-1$, and a polynomial of degree $d$ in a Jacobi matrix with positive off-diagonal entries has a nonzero $(d,0)$ entry. As $N\ge3$, we get $d\le1$, that is, $W=gH+h$. Now \cref{prop:solve} applies to $T$. If $s<0$ below, $T$ and $\mu+s$ times the model matrix differ by the signs of the basis vectors, which does not change $e_0$. In case (i) the weights are uniform and $T$ is an affine image of the matrix of \cref{thm:families}(a); this contradicts \eqref{eq:gaps}, because the Hermite zeros are symmetric about the origin and $N\ge3$. Hence case (ii) holds, $T$ is $\mu+s$ times the matrix of \cref{thm:families}(b), and $c=s^2N(N+\gamma)$.
+\end{proof}
+
+\subsection{Three equally spaced levels}\label{sec:three}
+\begin{proof}[Proof of \cref{prop:three}]
+Write $\ip n{E_p}=\sqrt{w_p}\,\pi_n(E_p)$\nt{pin} with orthonormal polynomials $\pi_n$. Then $m=\sum_pw_pE_p$ and $\sum_pw_pE_p^2=\varsigma$, so $\pi_1(E)=(E-m)/(\varsigma-m^2)^{1/2}$. For $N=3$ the orthogonality of two eigenvectors, $1+\pi_1(E_p)\pi_1(E_q)+\pi_2(E_p)\pi_2(E_q)=0$ for $p\ne q$, gives
+\[
+n_{pq}=-\sqrt{w_pw_q}\,k_{pq},\qquad k_{pq}=2+\frac{(E_p-m)(E_q-m)}{\varsigma-m^2}.
+\]
+\nt{kpq}The frequencies are $1$ and $2$. Comparing \eqref{eq:cos} with \eqref{eq:S}, the relation $K=cS_w$ is equivalent to
+\[
+c=2k_{13},\qquad w_1k_{12}+w_3k_{23}=2c\,\varsigma .
+\]
+Inserting $k_{pq}$, the second equation becomes $6\varsigma(\varsigma-m^2)=4\varsigma-3\varsigma m^2-m^2$, which is the stated equation for $m^2$, and then $c=4-2(1-m^2)/(\varsigma-m^2)=2/(3\varsigma)$. One checks that $\lvert m\rvert<\varsigma$ for $2/3\le\varsigma<1$, so the weights are positive. An affine function on $\{-1,0,1\}$ has $w_2=(w_1+w_3)/2$, that is, $\varsigma=2/3$.
+\end{proof}
+
+\section{Stability}\label{sec:stability}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\textwidth]{fig/stability.pdf}
+\caption{The distance $\delta$ against $q=(1-R)/R$ for random spectra with $N=4,8,16$, both perturbations of the Hermite spectrum and uniformly distributed levels. The solid line is the bound \eqref{eq:stab} and the dashed line has the slope constant $1/9$ of \cref{thm:stability}.}
+\label{fig:stab}
+\end{figure}
+
+Put $q=(1-R)/R$\nt{q}. \Cref{fig:stab} shows $\delta$ against $q$ for random spectra.
+
+Both $R$ and $\delta$ are unchanged under $E_p\mapsto\mu+sE_p$ with $s>0$. We may therefore assume $\sum_pE_p=0$ and $\lvert E\rvert^2=N(N-1)/2$, so that $e=E$. Write $y=(y_1,\dots,y_N)$, let $\mathcal C=\{y_1<\dots<y_N\}$\nt{C} and let
+\[
+V(y)=\frac{\lvert y\rvert^2}2-\sum_{j<k}\log(y_k-y_j),\qquad y\in\mathcal C .
+\]
+\nt{V}Then $\nabla V(y)=y-F(y)$, and the Hessian of $V$ is $I+\Lambda(y)$\nt{Lam}, where
+\[
+(\Lambda(y)v)_j=\sum_{k\ne j}\frac{v_j-v_k}{(y_j-y_k)^2}
+\]
+is a nonnegative symmetric matrix. By \cref{lem:eq} the vector $x^*=E^*$\nt{xstar}, which consists of the zeros of $\He_N(\sqrt2\,y)$, satisfies $F(x^*)=x^*$.
+
+\begin{proof}[Proof of \eqref{eq:stab}]
+By \eqref{eq:F}, $E\cdot F(E)=\lvert E\rvert^2$. Hence $R=\lvert E\rvert^2/\lvert F\rvert^2$ and
+\[
+\frac{1-R}{R}=\frac{\lvert F\rvert^2-\lvert E\rvert^2}{\lvert E\rvert^2}=\frac{\lvert\nabla V(E)\rvert^2}{\lvert E\rvert^2}.
+\]
+The function $V$ is uniformly convex with constant $1$ on the convex set $\mathcal C$ and $\nabla V(x^*)=0$, so
+\[
+\lvert\nabla V(E)\rvert\,\lvert E-x^*\rvert\ge(\nabla V(E)-\nabla V(x^*))\cdot(E-x^*)\ge\lvert E-x^*\rvert^2 .
+\]
+Therefore $\lvert\nabla V(E)\rvert\ge\lvert E-x^*\rvert$, which is \eqref{eq:stab}.
+\end{proof}
+
+The spectrum of the Hessian at $x^*$ is classical \cite[Theorem 2]{Perelomov}. We include a short proof.
+
+\begin{lemma}\label{lem:hess}
+The eigenvalues of $I+\Lambda(x^*)$ are $1,2,\dots,N$.
+\end{lemma}
+
+\begin{proof}
+Let $v_m=((x^*_j)^m)_j$, $0\le m\le N-1$; these vectors form a basis. Write $(y^m-z^m)/(y-z)=my^{m-1}-(y-z)\,\eta_m(y,z)$, where $\eta_m$\nt{eta} is a polynomial of degree at most $m-2$. Then
+\[
+(\Lambda(x^*)v_m)_j=m(x^*_j)^{m-1}F_j(x^*)-\sum_{k\ne j}\eta_m(x^*_j,x^*_k).
+\]
+Since $F_j(x^*)=x^*_j$, the first term is $m(x^*_j)^m$, and the second is a polynomial in $x_j^*$ of degree at most $m-2$. Hence $(I+\Lambda(x^*))v_m=(m+1)v_m+{}$a combination of $v_0,\dots,v_{m-2}$. The matrix is triangular in this basis.
+\end{proof}
+
+\begin{proof}[Proof of the second part of \cref{thm:stability}]
+Let $H_*=I+\Lambda(x^*)$ and let $u_1,u_2,u_3,\dots$\nt{u} be orthonormal eigenvectors of $H_*$ for the eigenvalues $1,2,3,\dots$; here $u_1$ is constant and $u_2$ is proportional to $x^*$. Let $R\to1$ and $d=E-x^*$\nt{d}. By \eqref{eq:stab}, $d\to0$. We have $d\cdot u_1=0$, and $\lvert E\rvert=\lvert x^*\rvert$ gives $2x^*\cdot d=-\lvert d\rvert^2$, so $d\cdot u_2=O(\lvert d\rvert^2)$. Therefore
+\[
+\lvert\nabla V(E)\rvert=\lvert H_*d\rvert+O(\lvert d\rvert^2)\ge3\lvert d\rvert\,\bigl(1-O(\lvert d\rvert)\bigr),
+\]
+so that $\delta\le(1/9+o(1))(1-R)/R$. For the reverse inequality let $E=\lvert x^*\rvert\,(x^*+\varepsilon u_3)/\lvert x^*+\varepsilon u_3\rvert$ with $\varepsilon\to0$\nt{vare}. Then $d=\varepsilon u_3+O(\varepsilon^2)$ and $\lvert H_*d\rvert=3\varepsilon+O(\varepsilon^2)$, so the quotient $\delta R/(1-R)$ tends to $1/9$.
+\end{proof}
+
+The constant $1/9$ concerns spectra close to the Hermite one. Farther away the quotient $\delta R/(1-R)$ can be larger: a numerical maximisation at $N=8$ finds spectra with quotient above $0.14$.
+
+\section{The Hermite spectrum at long times}\label{sec:long}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.92\textwidth]{fig/curve.pdf}
+\caption{$K_N(\tau N)/N$ for $N=21$ and $N=101$, computed from the Lanczos coefficients of \cref{thm:families}(a), and the limit $f(\tau)$ of \eqref{eq:f}.}
+\label{fig:curve}
+\end{figure}
+
+Put $D_{jk}=N(\lambda_j-\lambda_k)$\nt{D}\nt{gj}. By \cref{thm:families}(a),
+\begin{equation}\label{eq:KD}
+\frac{K_N(\tau N)}{N}=\frac1N\sum_{j=1}^Ng_j(\tau),\qquad g_j(\tau)=\sum_{k\ne j}\frac{4\sin^2(\tau D_{jk}/2)}{D_{jk}^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:zeros}
+The zeros have the following properties.
+\begin{enumerate}
+\item[(i)] $\lvert D_{jk}\rvert\ge c_0\lvert j-k\rvert$ with $c_0=\pi\sqrt{4/5}$\nt{c0}.
+\item[(ii)] For every $\eta>0$, uniformly for zeros $\lambda_j,\lambda_{j+1}$ in $[-2+\eta,2-\eta]$, $D_{j+1,j}=(1+o(1))/\rho(\lambda_j)$.
+\item[(iii)] The empirical measures of $\lambda_1,\dots,\lambda_N$ converge to $\rho(E)\,dE$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The function $y(x)=\He_N(\sqrt Nx)\,e^{-Nx^2/4}$\nt{yx} satisfies $y''+Qy=0$ with $Q(x)=N^2\bigl(1+\frac1{2N}-\frac{x^2}4\bigr)$\nt{Q}. By Sturm's comparison theorem consecutive zeros are at distance at least $\pi/\sqrt{\max Q}=\pi/\bigl(N\sqrt{1+1/(2N)}\bigr)$, which gives (i). On an interval of length $O(1/N)$ around a point of $[-2+\eta,2-\eta]$ the function $Q$ is constant up to a factor $1+o(1)$, and the same theorem gives distances $(1+o(1))\,\pi/\sqrt{Q}$; this is (ii). By (ii) the number of zeros in a closed interval $[y_1,y_2]\subset(-2,2)$ is $(1+o(1))N\int_{y_1}^{y_2}\rho$. Since $\rho$ has total mass $1$ and there are $N$ zeros, (iii) follows.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:curve}(a)]
+By \cref{lem:zeros}(i) the terms of $g_j$ with $\lvert k-j\rvert>Z$\nt{Z} add up to at most $8/(c_0^2Z)$, and $g_j$ is bounded uniformly in $j$ and $N$. Let $\lambda_j\in[-2+\eta,2-\eta]$ tend to $E$ and fix $z=k-j\ne0$. By \cref{lem:zeros}(ii), $\lvert D_{jk}\rvert\to\lvert z\rvert/\rho(E)=2\pi\lvert z\rvert/T_E$. Hence, uniformly for $\tau$ in compact sets,
+\[
+g_j(\tau)=2\sum_{z\ge1}\frac{4\sin^2(\pi z\tau/T_E)}{(2\pi z/T_E)^2}+o(1)=s_{T_E}(\tau)+o(1),
+\]
+because $\sum_{z\ge1}z^{-2}\sin^2(z\theta)=\theta(\pi-\theta)/2$ for $0\le\theta\le\pi$\nt{theta}. The convergence is uniform in $\lambda_j\in[-2+\eta,2-\eta]$. The proportion of the remaining indices is small with $\eta$, and \cref{lem:zeros}(iii) gives the claim.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:curve}(b)]
+If $\tau<T_E$ then $s_{T_E}(\tau)=\tau(T_E-\tau)$. The set where $T_E\le\tau$ is $\{\lvert E\rvert\ge\sqrt{4-\tau^2}\}$; it has $\rho$-measure $O(\tau^3)$, and on it both $s_{T_E}(\tau)$ and $\tau(T_E-\tau)$ are $O(\tau^2)$. Hence
+\[
+f(\tau)=\tau\int_{-2}^2\rho(E)T_E\,dE-\tau^2+O(\tau^5),
+\]
+and $\int_{-2}^2\rho\,T_E\,dE=16/(3\pi)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:curve}(c)]
+We have $s_T(\tau)=\frac{T^2}6-\frac{T^2}{\pi^2}\sum_{m\ge1}m^{-2}\cos(2\pi m\tau/T)$ and $\int\rho\,T_E^2/6=1/2$. Hence
+\[
+f(\tau)=\frac12-\frac1{\pi^2}\sum_{m\ge1}\frac{I_m}{m^2},\qquad I_m=\int_{-2}^2\rho(E)\,T_E^2\cos\frac{2\pi m\tau}{T_E}\,dE .
+\]
+\nt{Im}Substituting $\upsilon=1/T_E\in[\frac12,\infty)$\nt{ups} on each half of the interval, and then $\upsilon=\frac12+v$, gives
+\[
+I_m=2\,\mathrm{Re}\,\Bigl(e^{i\omega/2}\int_0^\infty v^{-1/2}\chi(v)\,e^{i\omega v}\,dv\Bigr),\qquad\omega=2\pi m\tau,
+\]
+with $\chi(v)=(v+\tfrac12)^{-5}/(2\pi\sqrt{4v+4})$\nt{chi}, a smooth function which, together with its derivatives, is $O\bigl((1+v)^{-11/2}\bigr)$, and $\chi(0)=8/\pi$. Here $\omega$\nt{om} is large. The function $h(v)=v^{-1/2}(\chi(v)-\chi(0)e^{-v})$ vanishes like $v^{1/2}$ at $0$, and $h'$ is $v^{-1/2}$ times a smooth function near $0$. One integration by parts has no boundary term and leaves $\omega^{-1}$ times the Fourier integral of $h'$, which is $O(\omega^{-1/2})$. The remaining integral is
+\[
+\chi(0)\int_0^\infty v^{-1/2}e^{-(1-i\omega)v}\,dv=\chi(0)\sqrt{\frac\pi{1-i\omega}}=\chi(0)\sqrt{\frac\pi\omega}\,e^{i\pi/4}+O(\omega^{-3/2}).
+\]
+Hence $I_m=\frac{8\sqrt2}{\pi}(m\tau)^{-1/2}\cos(\pi m\tau+\pi/4)+O((m\tau)^{-3/2})$, and summation over $m$ gives the formula.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:curve}(d)]
+Put $\xi=t/N$\nt{eps}. Then $K_N(t)/t=\frac1{N\xi}\sum_jg_j(\xi)$, and the terms of $g_j(\xi)$ are at most $\min(\xi^2,4/D_{jk}^2)$. By \cref{lem:zeros}(i), $g_j(\xi)/\xi$ is bounded uniformly, and the part with $\lvert k-j\rvert>A/\xi$\nt{A} is $O(1/A)$. Since $A/\xi=o(N)$, for bulk $\lambda_j\to E$ and $\lvert z\rvert\le A/\xi$ we have $D_{j,j+z}=-(1+o(1))\,z/\rho(E)$. The remaining part is a Riemann sum with mesh $\xi$, and
+\[
+\frac{g_j(\xi)}{\xi}\to\int_{-\infty}^{\infty}\frac{4\sin^2(v/(2\rho(E)))}{(v/\rho(E))^2}\,dv=2\pi\rho(E).
+\]
+Averaging over $j$ gives $2\pi\int\rho^2=16/(3\pi)$.
+\end{proof}
+
+\Cref{fig:curve} compares $f$ with finite $N$. Numerically, $f$ has its first maximum near $\tau=0.876$, with value $0.729$, and its first minimum near $\tau=1.926$, with value $0.203$. On $0\le\tau\le8$ the largest difference between $K_N(\tau N)/N$ and $f(\tau)$, over a grid of step $0.05$, is $0.106$ for $N=21$, $0.0165$ for $N=101$ and $0.0017$ for $N=1000$.
+
+\section{A realisation on a chain}\label{sec:chain}
+
+Consider a single excitation on a chain of $N$ sites with real nearest-neighbour couplings $J\sqrt{1-n/N}$\nt{J} between the sites $n-1$ and $n$, launched at the site $0$, where the coupling is strongest. Its Hamiltonian is $J$ times the matrix of \cref{thm:families}(a). Hence the mean position at time $t$ equals $K(Jt)$, and by \eqref{eq:second}
+\[
+\frac{d^2}{dt^2}\langle n\rangle(t)=2J^2\Bigl(P(t)-\frac1N\Bigr),
+\]
+where $P(t)$\nt{Pt} is the probability of finding the excitation at the site $0$: the mean displacement is a double time integral of the return probability. Up to the labelling of the sites this is the finite Glauber--Fock lattice, whose spectrum is given by the Hermite zeros \cite{RL}, excited at its far end. The family of \cref{thm:families}(b) is realised in the same way by a chain with couplings proportional to $\sqrt{(N-n)(N-n+\gamma)}$ and on-site energies proportional to $2(N-1-n)+\gamma+1$.
+
+\section{Open problems}\label{sec:open}
+
+\begin{enumerate}
+\item Determine the best constant $C_N$\nt{CN} in $\delta\le C_N(1-R)/R$. \Cref{thm:stability} gives $1/9\le C_N\le1$ for $N\ge3$. The proof of \eqref{eq:stab} uses only that the Hessian of $V$ is at least $1$ everywhere. The better constant comes from removing the two lowest eigenvalues, which is immediate only near $x^*$. How does $C_N$ behave as $N\to\infty$?
+\item Describe all spectra with coinciding gaps and all weights with $K=cS_w$. The proof of \cref{thm:general} compares the coefficients of $\cos(t(E_p-E_q))$ pair by pair. When gaps coincide only sums over several pairs are determined, and \cref{prop:three} shows that further solutions then exist.
+\item For $H$ drawn from a Gaussian unitary ensemble and the uniform state, what is the limit of $K(\tau N)/N$? For a state chosen independently of $H$ the Lanczos coefficients are those of the tridiagonal model of Dumitriu and Edelman \cite{DE}, whose means are close to the coefficients of the Hermite spectrum; the uniform state depends on $H$. The proof of \cref{thm:curve} uses the coefficients exactly and the regular spacing of \cref{lem:zeros}(ii), and neither is available. The fluctuations matter at late times \cite{EJX}.
+\item Do two numbers characterise the Laguerre family among all spectra and weights, as $K''(0)$ and $\overline K$ characterise the Hermite spectrum in \cref{thm:uniform}? When the weights are free, $\overline K$ is no longer $(N-1)/2$ and \eqref{eq:cos2} has no evident counterpart.
+\item The dual weights of the Jacobi polynomials are quadratic in the energy \cite{VZ,AHV}. A quadratic polynomial in $H$ is pentadiagonal in the Krylov basis, whereas $M$ is tridiagonal by \cref{lem:M}. Is there a nonlinear function $f(\nhat)$ whose mean satisfies an identity of the form of \cref{thm:families} at the zeros of the Jacobi polynomials?
+\end{enumerate}
+
+\section*{Data and code availability}
+No external data were used. The figures and numerical values are computed from the formulas of the paper. The programs for them are in the folder \texttt{anc} that accompanies the source of this paper.
+The programs, the source files and the compiled paper are at
+\url{https://github.com/yspennstate/spread-equals-spectral-complexity}. The research methodology is documented at
+\url{https://github.com/yspennstate/math-brain-public}, and the Math Brain research atlas is at
+\url{https://yspennstate.github.io/math-brain/}.
+
+\section*{Acknowledgments}
+The author acknowledges the Math Brain~\cite{MathBrain,MathBrainPaper} and Brain Framework~\cite{BrainFramework}
+research infrastructure used during this study.
+
+\section*{Funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation programme (grant agreement No.~101041711), by the Simons Foundation as part of the
+Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia
+through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital. Convex Nexus Capital is included in the funding declaration above.
+
+\clearpage
+\section*{Declaration of generative AI and AI-assisted technologies}
+\nt{ai}This paper is part of a broader research project on AI proving problems. Claude agents (Claude Sonnet 5.6, Anthropic) found the statements and proofs, ran the numerical checks, produced the figures and prepared the manuscript in separate roles. Others acted as referees: they checked the proofs, repeated the main numerical checks with separate programs and compared the main cited statements with their sources. A further agent coordinated the work, read the compiled pages and edited the end matter. No proof assistant was used, and no independent check by a person is claimed. The author directed the work. The author takes full responsibility for the mathematical claims, citations and any remaining errors.
+
+\clearpage
+\begin{thebibliography}{99}
+
+\bibitem{AKD} S. Agarwal, M. Kulkarni and A. Dhar, \emph{Some connections between the classical Calogero--Moser model and the log gas}, J. Stat. Phys. \textbf{176} (2019), 1463--1479; arXiv:1903.09380.
+
+\bibitem{AlB} M. Alishahiha and S. Banerjee, \emph{A universal approach to Krylov state and operator complexities}, SciPost Phys. \textbf{15} (2023), 080; arXiv:2212.10583.
+
+\bibitem{AHV} S. Andraus, K. Hermann and M. Voit, \emph{Limit theorems and soft edge of freezing random matrix models via dual orthogonal polynomials}, J. Math. Phys. \textbf{62} (2021), 083303; arXiv:2009.01418.
+
+\bibitem{BCMW} V. Balasubramanian, P. Caputa, J. Magan and Q. Wu, \emph{Quantum chaos and the complexity of spread of states}, Phys. Rev. D \textbf{106} (2022), 046007; arXiv:2202.06957.
+
+\bibitem{dBS} C. de Boor and E. B. Saff, \emph{Finite sequences of orthogonal polynomials connected by a Jacobi matrix}, Linear Algebra Appl. \textbf{75} (1986), 43--55.
+
+\bibitem{CHJJKN} H. A. Camargo, K.-B. Huh, V. Jahnke, H.-S. Jeong, K.-Y. Kim and M. Nishida, \emph{Spread and spectral complexity in quantum spin chains: from integrability to chaos}, J. High Energy Phys. \textbf{2024} (2024), no.~8, 241; arXiv:2405.11254.
+
+\bibitem{DE} I. Dumitriu and A. Edelman, \emph{Matrix models for beta ensembles}, J. Math. Phys. \textbf{43} (2002), 5830--5847.
+
+\bibitem{EJX} J. Erdmenger, S.-K. Jian and Z.-Y. Xian, \emph{Universal chaotic dynamics from Krylov space}, J. High Energy Phys. \textbf{2023} (2023), no.~8, 176; arXiv:2303.12151.
+
+\bibitem{GSS} J. Garza-Vargas, N. Srivastava and Z. Stier, \emph{Finite free information inequalities}, arXiv:2602.15822.
+
+\bibitem{IMS} L. V. Iliesiu, M. Mezei and G. S\'arosi, \emph{The volume of the black hole interior at late times}, J. High Energy Phys. \textbf{2022} (2022), no.~7, 73; arXiv:2107.06286.
+
+\bibitem{Perelomov} A. M. Perelomov, \emph{Equilibrium configurations and small oscillations of some dynamical systems}, Ann. Inst. H. Poincar\'e Sect. A \textbf{28} (1978), 407--415.
+
+\bibitem{RL} B. M. Rodr\'iguez-Lara, \emph{Exact dynamics of finite Glauber--Fock photonic lattices}, Phys. Rev. A \textbf{84} (2011), 053845; arXiv:1108.3004.
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026, \url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrain} Y.~Shmalo, \emph{Math Brain}, public software repository, 2026, \url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, preprint, 2026, \href{https://doi.org/10.5281/zenodo.24156239}{doi:10.5281/zenodo.24156239}.
+
+\bibitem{StanfordSusskind} D. Stanford and L. Susskind, \emph{Complexity and shock wave geometries}, Phys. Rev. D \textbf{90} (2014), 126007; arXiv:1406.2678.
+
+\bibitem{Susskind} L. Susskind, \emph{Computational complexity and black hole horizons}, arXiv:1402.5674.
+
+\bibitem{VZ} L. Vinet and A. Zhedanov, \emph{A characterization of classical and semiclassical orthogonal polynomials from their dual polynomials}, J. Comput. Appl. Math. \textbf{172} (2004), 41--48.
+
+\end{thebibliography}
+
+\input{notation.tex}
+
+\end{document}

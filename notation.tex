@@ -1,0 +1,77 @@
+\section*{Table of notation}
+\addtocounter{section}{0}
+{\small\renewcommand{\arraystretch}{1.15}\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.18\textwidth}>{\raggedright\arraybackslash}p{0.54\textwidth}>{\raggedright\arraybackslash}p{0.10\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}@{}}
+\hline Symbol & Meaning & Section & Definition\\ \hline\endfirsthead
+\hline Symbol & Meaning & Section & Definition\\ \hline\endhead
+\hline\endfoot
+$N$ & number of energy levels & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:N]{p.~\pageref*{nt:N}}\\
+$H$ & Hamiltonian on $\mathbb C^N$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:H]{p.~\pageref*{nt:H}}\\
+$E_p$, $\ket{E_p}$ & eigenvalues of $H$ in increasing order and eigenvectors & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:E]{p.~\pageref*{nt:E}}\\
+$\psi$ & unit vector (the state) & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:psi]{p.~\pageref*{nt:psi}}\\
+$w_p$ & weight of $\psi$ on level $p$; uniform state if $w_p=1/N$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:w]{p.~\pageref*{nt:w}}\\
+$\ket n$ & Krylov basis of $(H,\psi)$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:kry]{p.~\pageref*{nt:kry}}\\
+$T$ & Jacobi matrix of $H$ in the Krylov basis; also a Jacobi matrix in \cref{prop:solve} & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:T]{p.~\pageref*{nt:T}}\\
+$a_n$, $b_n$ & Lanczos coefficients & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:ab]{p.~\pageref*{nt:ab}}\\
+$\nhat$ & position operator on the Krylov chain & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:nhat]{p.~\pageref*{nt:nhat}}\\
+$\varphi_n(t)$ & amplitude of $e^{-itH}\psi$ on $\ket n$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:phi]{p.~\pageref*{nt:phi}}\\
+$K(t)$, $K_N(t)$ & spread complexity; index $N$ for the Hermite spectrum & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:K]{p.~\pageref*{nt:K}}\\
+$S_w(t)$, $S(t)$ & spectral complexity; $S$ for the uniform state & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:S]{p.~\pageref*{nt:S}}\\
+$\beta$ & inverse temperature & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:beta]{p.~\pageref*{nt:beta}}\\
+$\He_N$ & monic Hermite polynomial for $e^{-y^2/2}$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:He]{p.~\pageref*{nt:He}}\\
+$\lambda_p$ & zeros of $\He_N(\sqrt N x)$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:lambda]{p.~\pageref*{nt:lambda}}\\
+$x_p$ & zeros of $L_N^{(\gamma)}$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:x]{p.~\pageref*{nt:x}}\\
+$L_N^{(\gamma)}$, $\gamma$ & Laguerre polynomial and its parameter, $\gamma>-1$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:L]{p.~\pageref*{nt:L}}\\
+$\mu$, $s$ & shift and scale of the spectrum & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:mu]{p.~\pageref*{nt:mu}}\\
+$c$ & constant in $K=cS_w$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:c]{p.~\pageref*{nt:c}}\\
+$\overline K$, $\overline S$ & long-time averages & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:bar]{p.~\pageref*{nt:bar}}\\
+$\kappa$ & rescaling of time in $K(t)=cS(\kappa t)$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:kappa]{p.~\pageref*{nt:kappa}}\\
+$\varsigma$ & $w_1+w_3$ for three levels & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:vs]{p.~\pageref*{nt:vs}}\\
+$m$ & mean energy $\sum w_pE_p$ for three levels; elsewhere a summation index & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:m]{p.~\pageref*{nt:m}}\\
+$e_p$ & energies minus their mean & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:e]{p.~\pageref*{nt:e}}\\
+$R$ & ratio of long-time and initial quotients of $K$ and $S$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:R]{p.~\pageref*{nt:R}}\\
+$E^*_p$ & Hermite spectrum with the mean and variance of $E$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:Estar]{p.~\pageref*{nt:Estar}}\\
+$\sigma$ & scale of $E^*$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:sigma]{p.~\pageref*{nt:sigma}}\\
+$\delta$ & relative squared distance from $E$ to $E^*$ ($\delta_{n0}$ is the Kronecker symbol) & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:delta]{p.~\pageref*{nt:delta}}\\
+$\rho(E)$ & semicircle density on $[-2,2]$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:rho]{p.~\pageref*{nt:rho}}\\
+$T_E$ & $2\pi\rho(E)=\sqrt{4-E^2}$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:TE]{p.~\pageref*{nt:TE}}\\
+$s_T(\tau)$ & periodic parabola $r(T-r)$, $r=\tau$ mod $T$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:sT]{p.~\pageref*{nt:sT}}\\
+$f(\tau)$ & limit of $K_N(\tau N)/N$ & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:f]{p.~\pageref*{nt:f}}\\
+$\tau$ & time in units of $N$; also the upper limit in the long-time average & \hyperref[sec:results]{\S\ref*{sec:results}} & \hyperref[nt:tau]{p.~\pageref*{nt:tau}}\\
+$M$ & double commutator $[H,[H,\nhat]]$ & \hyperref[sec:families]{\S\ref*{sec:families}} & \hyperref[nt:M]{p.~\pageref*{nt:M}}\\
+$P_0$ & projection on $\psi$ & \hyperref[sec:families]{\S\ref*{sec:families}} & \hyperref[nt:P0]{p.~\pageref*{nt:P0}}\\
+$W$ & operator $\sum w_p\ket{E_p}\bra{E_p}$ & \hyperref[sec:families]{\S\ref*{sec:families}} & \hyperref[nt:W]{p.~\pageref*{nt:W}}\\
+$g$, $h$ & coefficients in $W=gH+h$ & \hyperref[sec:families]{\S\ref*{sec:families}} & \hyperref[nt:gh]{p.~\pageref*{nt:gh}}\\
+$e_0$ & first basis vector of $\mathbb C^N$ & \hyperref[sec:families]{\S\ref*{sec:families}} & \hyperref[nt:e0]{p.~\pageref*{nt:e0}}\\
+$\ell_n$ & monic Laguerre polynomials & \hyperref[sec:families]{\S\ref*{sec:families}} & \hyperref[nt:elln]{p.~\pageref*{nt:elln}}\\
+$\Omega$ & set of gaps $\lvert E_p-E_q\rvert$, $p\ne q$ & \hyperref[sec:rigidity]{\S\ref*{sec:rigidity}} & \hyperref[nt:Omega]{p.~\pageref*{nt:Omega}}\\
+$n_{pq}$ & matrix elements of $\nhat$ in the energy basis & \hyperref[sec:rigidity]{\S\ref*{sec:rigidity}} & \hyperref[nt:npq]{p.~\pageref*{nt:npq}}\\
+$F_j(y)$ & $\sum_{k\ne j}(y_j-y_k)^{-1}$ & \hyperref[sec:uni]{\S\ref*{sec:uni}} & \hyperref[nt:F]{p.~\pageref*{nt:F}}\\
+$\alpha$ & proportionality constant in $F(e)=\alpha e$ & \hyperref[sec:uni]{\S\ref*{sec:uni}} & \hyperref[nt:alpha]{p.~\pageref*{nt:alpha}}\\
+$\pi_n$ & orthonormal polynomials of the weights $w$ (elsewhere $\pi=3.14\ldots$) & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[nt:pin]{p.~\pageref*{nt:pin}}\\
+$k_{pq}$ & kernel for three levels & \hyperref[sec:three]{\S\ref*{sec:three}} & \hyperref[nt:kpq]{p.~\pageref*{nt:kpq}}\\
+$q$ & the quotient $(1-R)/R$ & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:q]{p.~\pageref*{nt:q}}\\
+$\mathcal C$ & chamber $y_1<\dots<y_N$ & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:C]{p.~\pageref*{nt:C}}\\
+$V(y)$ & logarithmic-gas energy & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:V]{p.~\pageref*{nt:V}}\\
+$\Lambda(y)$ & weighted graph Laplacian in the Hessian of $V$ & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:Lam]{p.~\pageref*{nt:Lam}}\\
+$x^*$ & zeros of $\He_N(\sqrt2 y)$ & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:xstar]{p.~\pageref*{nt:xstar}}\\
+$\eta_m(y,z)$ & polynomial in the divided difference ($\eta>0$ is a small number in \cref{lem:zeros}) & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:eta]{p.~\pageref*{nt:eta}}\\
+$u_k$ & eigenvectors of $H_*=I+\Lambda(x^*)$ & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:u]{p.~\pageref*{nt:u}}\\
+$d$ & the difference $E-x^*$ (elsewhere a polynomial degree) & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:d]{p.~\pageref*{nt:d}}\\
+$\varepsilon$ & size of the perturbation in the proof of sharpness & \hyperref[sec:stability]{\S\ref*{sec:stability}} & \hyperref[nt:vare]{p.~\pageref*{nt:vare}}\\
+$D_{jk}$ & $N(\lambda_j-\lambda_k)$ & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:D]{p.~\pageref*{nt:D}}\\
+$g_j(\tau)$ & contribution of the zero $\lambda_j$ to $K_N(\tau N)/N$ & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:gj]{p.~\pageref*{nt:gj}}\\
+$c_0$ & lower bound $\pi\sqrt{4/5}$ for rescaled gaps & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:c0]{p.~\pageref*{nt:c0}}\\
+$y(x)$, $Q(x)$ & Hermite function and the coefficient in its differential equation & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:yx]{p.~\pageref*{nt:yx}}\\
+$I_m$ & Fourier coefficients in the long-time formula & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:Im]{p.~\pageref*{nt:Im}}\\
+$\upsilon$, $v$ & $\upsilon=1/T_E$ and $v=\upsilon-1/2$ & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:ups]{p.~\pageref*{nt:ups}}\\
+$\chi(v)$ & amplitude of the oscillatory integral & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:chi]{p.~\pageref*{nt:chi}}\\
+$\xi$ & $t/N$ & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:eps]{p.~\pageref*{nt:eps}}\\
+$Z$, $z$ & cutoff and difference of indices $k-j$ & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:Z]{p.~\pageref*{nt:Z}}\\
+$\omega$ & $2\pi m\tau$ & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:om]{p.~\pageref*{nt:om}}\\
+$A$ & cutoff in the linear regime & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:A]{p.~\pageref*{nt:A}}\\
+$\theta$ & angle in the sine series & \hyperref[sec:long]{\S\ref*{sec:long}} & \hyperref[nt:theta]{p.~\pageref*{nt:theta}}\\
+$J$ & coupling strength of the chain & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[nt:J]{p.~\pageref*{nt:J}}\\
+$P(t)$ & return probability on the chain (in \cref{lem:eq}, $P(y)=\prod(y-e_p)$) & \hyperref[sec:chain]{\S\ref*{sec:chain}} & \hyperref[nt:Pt]{p.~\pageref*{nt:Pt}}\\
+$C_N$ & best constant in the stability estimate & \hyperref[sec:open]{\S\ref*{sec:open}} & \hyperref[nt:CN]{p.~\pageref*{nt:CN}}\\
+\end{longtable}}
